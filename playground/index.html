@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Whiteboard Playground · Easelyard</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f6f1;
+        color: #1c302b;
+        font: 16px/1.5 system-ui;
+      }
+      main {
+        width: min(1280px, 94%);
+        margin: 5vh auto;
+      }
+      header,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      strong {
+        letter-spacing: 0.1em;
+        font-size: 0.8rem;
+      }
+      h1 {
+        font-size: clamp(24px, 4vw, 48px);
+        letter-spacing: -0.05em;
+        margin: 0;
+      }
+      button,
+      label {
+        font: inherit;
+        font-weight: 550;
+        border: 1px solid #b9c9c5;
+        border-radius: 8px;
+        padding: 0.48rem 0.85rem;
+        cursor: pointer;
+        background: white;
+        color: inherit;
+      }
+      #run {
+        background: #146c52;
+        color: white;
+        border-color: #146c52;
+      }
+      button:hover,
+      label:hover {
+        filter: brightness(0.94);
+      }
+      article {
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+        gap: 16px;
+        margin: 24px 0 12px;
+        height: 65vh;
+      }
+      textarea,
+      section {
+        border: 1px solid #d7e0dc;
+        border-radius: 12px;
+        background: white;
+        overflow: hidden;
+      }
+      textarea {
+        resize: none;
+        padding: 20px;
+        width: 100%;
+        background: #152f2a;
+        color: #e4f8ec;
+        font: 15px/1.65 monospace;
+        overflow: auto;
+      }
+      iframe {
+        height: 100%;
+        width: 100%;
+        border: 0;
+      }
+      output {
+        font: 14px monospace;
+      }
+      @media (max-width: 760px) {
+        article {
+          grid-template-columns: 1fr;
+          grid-template-rows: 1fr 1fr;
+          height: 80vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <strong>EASELYARD™ / PLAYGROUND</strong>
+      <header>
+        <h1>Whiteboard</h1>
+        <nav>
+          <button id="zip">Open ZIP</button>
+          <input type="file" accept=".zip" hidden />
+          <button id="tab">Open in new tab ↗</button>
+          <button id="run">Run HTML</button>
+        </nav>
+      </header>
+      <article>
+        <textarea aria-label="HTML source" spellcheck="false">
+&lt;style&gt;
+  body { margin: 10%; color: #164933;
+    font: 20px/1.5 system-ui; }
+  h1 { font: 54px/1.1 Georgia; }
+&lt;/style&gt;
+&lt;h1&gt;Hello, Whiteboard.&lt;/h1&gt;
+&lt;p&gt;Edit the HTML and run it again, or open a ZIP from your computer.&lt;/p&gt;</textarea>
+        <section aria-label="Preview"></section>
+      </article>
+      <output aria-live="polite">Preparing preview…</output>
+    </main>
+    <script type="module">
+      import { Whiteboard } from '/sdk.js'
+      const get = (selector) => document.querySelector(selector)
+      const board = new Whiteboard({
+        origin: 'http://{id}.localhost:5179',
+        id: crypto.randomUUID(),
+      })
+      board.addEventListener(
+        'change',
+        () =>
+          (get('output').textContent = [
+            board.state.status,
+            board.state.reason,
+            board.location?.path,
+          ]
+            .filter(Boolean)
+            .join(' · ')),
+      )
+      await board.mount(get('section'))
+      const run = () => board.open({ files: { 'index.html': get('textarea').value } })
+      get('#run').onclick = run
+      get('#zip').onclick = () => get('input').click()
+      get('input').onchange = (event) => {
+        const archive = event.target.files[0]
+        if (archive) board.open({ archive, title: archive.name })
+      }
+      get('#tab').onclick = () => board.openInNewTab()
+      run()
+    </script>
+  </body>
+</html>

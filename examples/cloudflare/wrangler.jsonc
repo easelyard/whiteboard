@@ -1,0 +1,15 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  // The site preview origin: static files only (`npm run build:runtime`), on every first-level
+  // subdomain of its zone, one subdomain per site. Nothing else of the zone is routed here. A route
+  // the host does not know gets the boot page, which starts the worker that serves the site.
+  "name": "whiteboard",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "assets": {
+    "directory": "../../dist/runtime",
+    "html_handling": "none",
+    "not_found_handling": "404-page",
+  },
+  "routes": [{ "pattern": "*.preview.example.net/*", "zone_name": "example.net" }],
+}

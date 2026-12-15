@@ -1,0 +1,14 @@
+*.preview.example.net {
+    tls /etc/caddy/wildcard.pem /etc/caddy/wildcard.key
+    root * /srv/whiteboard
+    header {
+        Service-Worker-Allowed /
+        Content-Security-Policy "frame-ancestors https://editor.example.org"
+        Cache-Control no-store
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+    }
+    try_files {path} /404.html
+    rewrite / /404.html
+    file_server
+}

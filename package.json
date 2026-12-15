@@ -1,0 +1,52 @@
+{
+  "name": "@easelyard/whiteboard",
+  "version": "0.1.0",
+  "description": "An isolated static site preview in the browser for files and ZIP archives",
+  "license": "Apache-2.0",
+  "repository": "github:easelyard/whiteboard",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist/sdk",
+    "NOTICE",
+    "src/index.ts",
+    "src/client/*.ts",
+    "src/shared/*.ts",
+    "!src/**/*.test.ts"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/sdk/index.d.ts",
+      "default": "./dist/sdk/index.js"
+    },
+    "./source": "./src/index.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build:sdk": "tsc -p tsconfig.sdk.json",
+    "build:runtime": "node scripts/build-runtime.ts",
+    "build": "npm run build:sdk && npm run build:runtime",
+    "prepack": "npm run build:sdk",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "check": "prettier --check . && tsc --noEmit && tsc -p src/runtime --noEmit && npm test",
+    "playground": "node scripts/playground.ts"
+  },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "mime": "4.1.2"
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "1.2.151",
+    "@types/node": "26.6.6",
+    "comark": "0.9.0",
+    "esbuild": "0.28.2",
+    "github-markdown-css": "5.9.0",
+    "katex": "0.19.1",
+    "prettier": "3.9.10",
+    "shiki": "4.6.0",
+    "typescript": "6.0.3",
+    "wrangler": "4.157.0"
+  }
+}
