@@ -268,7 +268,8 @@ function leave(href: string) {
 function show(manifest: Pick<SitePreviewManifest, 'title' | 'entry'>, reload: boolean) {
   document.title = manifest.title
   if (!embedded) {
-    // The tab opened for the site is the site: its worker serves the page from here on.
+    // Acknowledge a cache hit before this tab drops its opener and navigates.
+    send({ type: 'showing' })
     leave(siteUrl(manifest.entry, location.origin)?.href ?? '/')
     return
   }

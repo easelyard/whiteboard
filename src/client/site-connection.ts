@@ -219,9 +219,11 @@ export function connectSite<Source>(
         sourceData = next
         payload = undefined
         opened = undefined
-        if (channel && state.status === 'failed') {
-          frame.src = frame.src
-        } else if (channel)
+        if (state.status === 'failed') {
+          entry = page
+          return this.retry()
+        }
+        if (channel)
           void read().then(
             (site) => {
               if (channel !== port || sourceData !== next) return

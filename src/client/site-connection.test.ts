@@ -219,3 +219,24 @@ test('a site that cannot be read says why', async () => {
     session.dispose()
   }
 })
+
+test('opening another site after a failed initial read starts a new handshake', async () => {
+  const { session, sent, announce } = fixture([
+    async () => {
+      throw new SiteArchiveError('unreadable')
+    },
+    async () => payload('fixed'),
+  ])
+  try {
+    announce()
+    await until(() => session.state.status === 'failed', 'first read failed')
+    session.update(2)
+    assert.equal(session.state.status, 'loading')
+    announce()
+    await until(() => sent.length === 3, 'second handshake transferred a manifest')
+    assert.equal((sent[2].message.manifest as SitePreviewManifest).version, 'fixed')
+  } finally {
+    session.dispose()
+    sent[2]?.ports?.[0]?.close()
+  }
+})
