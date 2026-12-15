@@ -15,8 +15,11 @@ The playground binds to loopback. Run `npm run check` for types and tests.
 
 ## Embed
 
-Run `npm pack` in this repository and install the resulting local tarball
-in a browser project with a bundler. Serve the runtime separately as described below.
+Install the SDK in your browser project and serve the runtime separately.
+
+```sh
+npm install @easelyard/whiteboard@0.0.1
+```
 
 ```js
 import { Whiteboard, supported } from '@easelyard/whiteboard'

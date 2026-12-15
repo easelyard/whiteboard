@@ -1,25 +1,23 @@
 {
   "name": "@easelyard/whiteboard",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "description": "An isolated static site preview in the browser for files and ZIP archives",
   "license": "Apache-2.0",
-  "repository": "github:easelyard/whiteboard",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/easelyard/whiteboard.git"
+  },
   "type": "module",
   "sideEffects": false,
   "files": [
     "dist/sdk",
-    "NOTICE",
-    "src/index.ts",
-    "src/client/*.ts",
-    "src/shared/*.ts",
-    "!src/**/*.test.ts"
+    "NOTICE"
   ],
   "exports": {
     ".": {
       "types": "./dist/sdk/index.d.ts",
       "default": "./dist/sdk/index.js"
-    },
-    "./source": "./src/index.ts"
+    }
   },
   "publishConfig": {
     "access": "public"
@@ -48,5 +46,6 @@
     "shiki": "4.6.0",
     "typescript": "6.0.3",
     "wrangler": "4.157.0"
-  }
+  },
+  "types": "./dist/sdk/index.d.ts"
 }
