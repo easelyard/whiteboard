@@ -1,7 +1,27 @@
-# Easelyard™ Whiteboard
+<p align="center">
+  <img src="https://raw.githubusercontent.com/easelyard/whiteboard/main/assets/logo.svg" width="128" height="128" alt="">
+</p>
 
-Run a static site from files or a ZIP in an isolated browser origin. The host page
-sends a manifest and, on a cache miss, a ZIP over a MessageChannel. The runtime
+<h1 align="center">Easelyard™ Whiteboard</h1>
+
+<p align="center">Run static websites entirely in the browser, on isolated origins.</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@easelyard/whiteboard"><img src="https://img.shields.io/npm/v/@easelyard/whiteboard?style=flat&amp;logo=npm&amp;logoColor=white&amp;color=E87945" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@easelyard/whiteboard"><img src="https://img.shields.io/npm/dm/@easelyard/whiteboard?style=flat&amp;logo=npm&amp;logoColor=white&amp;color=E9A56A" alt="Monthly downloads"></a>
+  <a href="https://github.com/easelyard/whiteboard#embed"><img src="https://img.shields.io/badge/TypeScript-included-3178C6?style=flat&amp;logo=typescript&amp;logoColor=white&amp;color=3178C6" alt="TypeScript declarations included"></a>
+  <a href="https://github.com/easelyard/whiteboard/blob/main/LICENSE"><img src="https://img.shields.io/github/license/easelyard/whiteboard?style=flat&amp;color=609966" alt="Apache-2.0 license"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/easelyard/whiteboard#try-it">Quick start</a> ·
+  <a href="https://github.com/easelyard/whiteboard#embed">SDK</a> ·
+  <a href="https://github.com/easelyard/whiteboard#host-the-runtime">Self-hosting</a> ·
+  <a href="https://www.npmjs.com/package/@easelyard/whiteboard">npm</a>
+</p>
+
+Whiteboard accepts a set of files or a ZIP archive. The host page sends a
+manifest and, on a cache miss, a ZIP over a MessageChannel. The runtime
 keeps the site in browser Cache Storage. Its service worker answers requests
 for files, byte ranges, directory listings and Markdown pages. The runtime
 server only needs to serve static files.

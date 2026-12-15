@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" color="#17191d">
+  <title>Whiteboard</title>
+  <g transform="translate(256 256) scale(0.886) translate(-256 -256) translate(0 -4.5)">
+  <defs>
+    <linearGradient id="wgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9f4d"/><stop offset="1" stop-color="#e2672f"/></linearGradient><linearGradient id="wgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ec7d3f"/><stop offset="1" stop-color="#c9532b"/></linearGradient><linearGradient id="wgd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffc977"/><stop offset="1" stop-color="#ffa952"/></linearGradient>
+    <filter id="wsoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+    <clipPath id="wlegs"><path d="M78.4 466.5Q76.0 472.0 82.0 472.0L146.0 472.0Q152.0 472.0 154.2 466.4L276.5 155.6Q278.7 150.0 272.7 150.0L222.7 150.0Q216.7 150.0 214.3 155.5Z"/><path d="M357.8 466.4Q360.0 472.0 366.0 472.0L430.0 472.0Q436.0 472.0 433.6 466.5L297.7 155.5Q295.3 150.0 289.3 150.0L239.3 150.0Q233.3 150.0 235.5 155.6Z"/><path d="M225 300H287L294 446Q294 456 284 456H228Q218 456 218 446Z"/></clipPath>
+  </defs>
+  <path d="M225 300H287L294 446Q294 456 284 456H228Q218 456 218 446Z" fill="#8c3a1d"/>
+  <path d="M78.4 466.5Q76.0 472.0 82.0 472.0L146.0 472.0Q152.0 472.0 154.2 466.4L276.5 155.6Q278.7 150.0 272.7 150.0L222.7 150.0Q216.7 150.0 214.3 155.5Z" fill="url(#wgl)"/>
+  <path d="M357.8 466.4Q360.0 472.0 366.0 472.0L430.0 472.0Q436.0 472.0 433.6 466.5L297.7 155.5Q295.3 150.0 289.3 150.0L239.3 150.0Q233.3 150.0 235.5 155.6Z" fill="url(#wgr)"/>
+  
+  <g clip-path="url(#wlegs)"><rect x="106" y="50" width="300" height="268" rx="28" fill="#4a1a08" opacity=".35" filter="url(#wsoft)" transform="translate(0 6)"/></g>
+  <defs><linearGradient id="wbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcfdfb"/><stop offset="1" stop-color="#eef2ef"/></linearGradient></defs><rect x="106" y="50" width="300" height="268" rx="28" fill="url(#wbg)"/><clipPath id="wio"><rect x="106" y="50" width="300" height="268" rx="28"/></clipPath><g clip-path="url(#wio)"><rect x="106" y="50" width="300" height="268" rx="28" fill="none" stroke="#c9d6d2" stroke-width="6"/></g><path d="M168 148v-42h42M302 106h42v42M344 214v42h-42M210 256h-42v-42" fill="none" stroke="#1c302b" stroke-width="22" stroke-linecap="square" stroke-linejoin="miter"/><rect x="206" y="142" width="100" height="78" rx="10" fill="#146c52"/><rect x="222" y="160" width="68" height="12" rx="4" fill="#f7f9f7"/>
+  <clipPath id="wunder"><rect y="340" width="512" height="512"/></clipPath>
+  <g clip-path="url(#wunder)"><g clip-path="url(#wlegs)"><rect x="80" y="304" width="352" height="44" rx="12" fill="#4a1a08" opacity=".4" filter="url(#wsoft)"/></g></g>
+  <rect x="80" y="298" width="352" height="44" rx="12" fill="url(#wgd)"/>
+  </g>
+</svg>
