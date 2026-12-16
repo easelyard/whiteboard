@@ -23,7 +23,7 @@
     "access": "public"
   },
   "scripts": {
-    "build:sdk": "tsc -p tsconfig.sdk.json",
+    "build:sdk": "node scripts/build-sdk.ts",
     "build:runtime": "node scripts/build-runtime.ts",
     "build": "npm run build:sdk && npm run build:runtime",
     "prepack": "npm run build:sdk",
